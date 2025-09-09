@@ -59,7 +59,11 @@ route::get('cart_delete/{id}',[HomeController::class,'cart_delete'])->middleware
 
 route::post('confirm_order',[HomeController::class,'confirm_order'])->middleware(['auth', 'verified']);
 
+route::get('shop',[HomeController::class,'shop']);
 
+route::get('whyus',[HomeController::class,'whyus']);
+
+route::get('contactpage',[HomeController::class,'contactpage']);
   
 
 Route::controller(HomeController::class)->group(function(){

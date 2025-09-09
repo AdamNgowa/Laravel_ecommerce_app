@@ -24,10 +24,19 @@ class HomeController extends Controller
 {
     public function index()
     {   
+        // Count the number of users with usertype 'user'
         $user = User::where('usertype','user')->get()->count();
+
+        // Count the total number of products
         $product = Product::all()->count();
+
+        // Count the total number of orders
         $order = Order::all()->count();
+
+        // Count the number of orders with status 'delivered'
         $delivered = Order::where('status','delivered')->get()->count();
+
+        // Pass the counts to the 'admin.index' view
         return view('admin.index',compact('user','product','order','delivered'));
     }
     public function home()
@@ -151,6 +160,61 @@ class HomeController extends Controller
 
         return redirect()->back();
     }
+
+    public function shop(){
+        // Retrieve all products from the database
+        $product = Product::all();
+
+        // Check if the user is authenticated
+        if(Auth::id()) {
+            // Get the currently authenticated user
+            $user = Auth::user();
+            // Get the user's ID
+            $userid = $user->id;
+            // Count the number of items in the user's cart
+            $count = Cart::where('user_id', $userid)->count();
+        } else {
+            // Default count if user is not authenticated
+            $count = 0;
+        }
+        // Return the 'home.index' view with products and cart count
+        return view('home.shop',compact('product','count'));
+    }
+
+    public function whyus(){
+        if(Auth::id()) {
+            // Get the currently authenticated user
+            $user = Auth::user();
+            // Get the user's ID
+            $userid = $user->id;
+            // Count the number of items in the user's cart
+            $count = Cart::where('user_id', $userid)->count();
+        } else {
+            // Default count if user is not authenticated
+            $count = 0;
+        }
+        // Return the 'home.index' view with products and cart count
+        return view('home.whyus',compact('count'));
+        
+    }
+
+    public function contactpage(){
+        if(Auth::id()) {
+            // Get the currently authenticated user
+            $user = Auth::user();
+            // Get the user's ID
+            $userid = $user->id;
+            // Count the number of items in the user's cart
+            $count = Cart::where('user_id', $userid)->count();
+        } else {
+            // Default count if user is not authenticated
+            $count = 0;
+        }
+        // Return the 'home.index' view with products and cart count
+        return view('home.contactpage',compact('count'));
+        
+    }
+    
 
     public function myorders(){
         if(Auth::id()) {

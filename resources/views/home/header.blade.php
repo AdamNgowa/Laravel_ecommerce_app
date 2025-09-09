@@ -16,22 +16,22 @@
                     <a class="nav-link" href="{{ url("/") }}">Home <span class="sr-only">(current)</span></a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url("/") }}">
+                    <a class="nav-link" href="{{ url("shop") }}">
                         Shop
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url("/") }}">
+                    <a class="nav-link" href="{{ url("whyus") }}">
                         Why Us
                     </a>
                 </li>
-                <li class="nav-item">
+                {{-- <li class="nav-item">
                     <a class="nav-link" href="{{ url("/") }}">
                         Testimonial
                     </a>
-                </li>
+                </li> --}}
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ url("/") }}">Contact Us</a>
+                    <a class="nav-link" href="{{ url("contactpage") }}">Contact Us</a>
                 </li>
             </ul>
             <div class="user_option">
